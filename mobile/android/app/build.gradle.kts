@@ -45,7 +45,9 @@ android {
 chaquopy {
     defaultConfig {
         version = "3.12"
-        buildPython("/opt/pyenv/shims/python3")
+        if (file("/opt/pyenv/shims/python3").exists()) {
+            buildPython("/opt/pyenv/shims/python3")
+        }
         pip {
             install("cryptography==42.0.8")
         }
